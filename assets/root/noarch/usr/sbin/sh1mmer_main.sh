@@ -54,18 +54,18 @@ while true; do
     read -rp "Select an option: " choice
     case "$choice" in
         1) run_payload "quicksilver.sh" ;;
-        2) run_payload "pivot_root.sh" ;;
-        3) run_payload "shimboot_alpine.sh" ;;
+        2) run_payload "xpivot_root.sh" ;;
+        3) run_payload "shimboot.sh" ;;
         4) run_payload "credits.sh" ;;
-        5) run_payload "skip_dev_wait.sh" ;;
-        6) run_payload "enable_usbandaltfw.sh" ;;
-        7) run_payload "set_gbb_flags.sh" ;;
-        8) run_payload "disable_wp.sh" ;;
+        5) run_payload "touchdevmode.sh" ;;
+        6) run_payload "usbandaltfw.sh" ;;
+        7) run_payload "setgbb.sh" ;;
+        8) run_payload "disablewp.sh" ;;
         9) run_payload "daub.sh" ;;
-        a|A) run_payload "wipe_stateful.sh" ;;
+        a|A) run_payload "wipestate.sh" ;;
         b|B) clear && exec bash ;;
         c|C) run_payload "chromekiller.sh" ;;
-        d|D) run_payload "reset_kernver.sh" ;;
+        d|D) run_payload "resetkernver.sh" ;;
         r|R) reboot ;;
         p|P) run_payload "protowrite.sh" ;;
         q|Q) clear && exit ;;
