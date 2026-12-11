@@ -1,12 +1,12 @@
 on:
-  workflow_dispatch:   
+  workflow_dispatch:
 
 permissions:
-  contents: write  
+  contents: write
 
 jobs:
   build:
-    strategy: 
+    strategy:
       matrix:
         board: [nissa]
 
@@ -14,25 +14,29 @@ jobs:
     steps:
       - name: Download repo
         uses: actions/checkout@v4
-      
+
       - name: build legacy
         run: |
+          set -e
           set -x
-          sudo apt-get update && sudo apt-get install -y gdisk vboot-utils e2fsprogs util-linux coreutils zip
+          sudo apt-get update && sudo apt-get install -y gdisk vboot-utils e2fsprogs util-linux coreutils zip kpartx
+          mkdir -p ./lib/bin/x86_64
+          ln -sf "$(command -v cgpt)" ./lib/bin/x86_64/cgpt
+
           BOARD="${{ matrix.board }}"
           SUB="dl"
           PATH_PREFIX="files"
-          ls
+          ls -la
           echo "Downloading file from https://$SUB.cros.download/$PATH_PREFIX/$BOARD/$BOARD.zip..."
-          wget -q "https://$SUB.cros.download/$PATH_PREFIX/$BOARD/$BOARD.zip" -O "./$BOARD.zip" || exit 1
-          unzip "$BOARD.zip"
-          rm "./$BOARD.zip"
+          wget -q "https://$SUB.cros.download/$PATH_PREFIX/$BOARD/$BOARD.zip" -O "./$BOARD.zip"
+          unzip -o "$BOARD.zip"
+          rm -f "./$BOARD.zip"
           sudo bash builder.sh "$BOARD.bin"
           zip -1 "${BOARD}_shxmm3r.zip" "$BOARD.bin"
-  
+
       - name: Upload Build Artifact
         uses: actions/upload-artifact@v4
         with:
           name: nissa_shxmm3r
-          path: nissa.bin
+          path: nissa_shxmm3r.zip
           retention-days: 7
