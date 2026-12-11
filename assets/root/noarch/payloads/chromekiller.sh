@@ -1,3 +1,13 @@
+batterycutoff() {
+	colorecho "$red" "cutting off batery"
+    if [[ "$batterycutoff" == 1 ]]; then
+      crossystem battery_cutoff_request=1 >/dev/null 2>&1 || :
+      crossystem battery_cutoff_request=1 >/dev/null 2>&1 || :
+    else
+      read -p "batterycutoff disabled for debugging!"
+    fi
+}
+
 clear
 	printf "$red"
 	echo "CHROME KILLER CREDITS"
