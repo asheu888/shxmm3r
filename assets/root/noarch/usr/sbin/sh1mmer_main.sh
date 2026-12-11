@@ -62,7 +62,7 @@ while true; do
         7) run_payload "setgbb.sh" ;;
         8) run_payload "disablewp.sh" ;;
         9) run_payload "daub.sh" ;;
-        a|A) run_payload "wipestate.sh" ;;
+        a|A) echo "not implemented" ;;
         b|B) clear && exec bash ;;
         c|C) run_payload "chromekiller.sh" ;;
         d|D) run_payload "resetkernver.sh" ;;
