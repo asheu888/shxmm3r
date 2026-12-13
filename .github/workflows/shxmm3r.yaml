@@ -8,7 +8,7 @@ jobs:
   build:
     strategy:
       matrix:
-        board: [nissa]
+        board: [nissa ,octopus]
 
     runs-on: ubuntu-latest
     steps:
