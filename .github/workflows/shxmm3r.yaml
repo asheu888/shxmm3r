@@ -1,0 +1,39 @@
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        board: [nissa, octopus]
+
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download repo
+        uses: actions/checkout@v4
+
+      - name: build legacy
+        run: |
+          set -e
+          set -x
+          sudo apt-get update && sudo apt-get install -y gdisk vboot-utils e2fsprogs util-linux coreutils zip kpartx
+          mkdir -p ./lib/bin/x86_64
+          ln -sf "$(command -v cgpt)" ./lib/bin/x86_64/cgpt
+          BOARD="${{ matrix.board }}"
+          SUB="dl"
+          PATH_PREFIX="files"
+          echo "Downloading file from https://$SUB.cros.download/$PATH_PREFIX/$BOARD/$BOARD.zip..."
+          wget -q "https://$SUB.cros.download/$PATH_PREFIX/$BOARD/$BOARD.zip" -O "./$BOARD.zip"
+          unzip -o "$BOARD.zip"
+          rm -f "./$BOARD.zip"
+          sudo bash builder.sh "$BOARD.bin"
+          zip -1 "${BOARD}_shxmm3r.zip" "$BOARD.bin"
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${BOARD}_shxmm3r
+          path: ${BOARD}_shxmm3r.zip
+          retention-days: 7
