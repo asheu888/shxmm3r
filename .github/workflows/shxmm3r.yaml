@@ -26,7 +26,6 @@ jobs:
           BOARD="${{ matrix.board }}"
           SUB="dl"
           PATH_PREFIX="files"
-          ls -la
           echo "Downloading file from https://$SUB.cros.download/$PATH_PREFIX/$BOARD/$BOARD.zip..."
           wget -q "https://$SUB.cros.download/$PATH_PREFIX/$BOARD/$BOARD.zip" -O "./$BOARD.zip"
           unzip -o "$BOARD.zip"
