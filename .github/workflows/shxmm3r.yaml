@@ -32,7 +32,6 @@ jobs:
           unzip -o "$BOARD.zip"
           rm -f "./$BOARD.zip"
           sudo bash builder.sh "$BOARD.bin"
-          zip -1 "${BOARD}_shxmm3r.zip" "$BOARD.bin"
 
       - name: Upload Build Artifact
         uses: actions/upload-artifact@v4
