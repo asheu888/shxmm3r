@@ -8,7 +8,7 @@ jobs:
   build:
     strategy:
       matrix:
-        board: [nissa ,octopus]
+        board: [nissa, octopus]
 
     runs-on: ubuntu-latest
     steps:
@@ -32,9 +32,10 @@ jobs:
           rm -f "./$BOARD.zip"
           sudo bash builder.sh "$BOARD.bin"
           zip -1 "${BOARD}_shxmm3r.zip" "$BOARD.bin"
+
       - name: Upload Build Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: nissa_shxmm3r
-          path: nissa_shxmm3r.zip
+          name: ${{ matrix.board }}_shxmm3r
+          path: ${{ matrix.board }}_shxmm3r.zip
           retention-days: 7
