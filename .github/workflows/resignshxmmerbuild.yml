@@ -1,0 +1,50 @@
+name: Build Shxmm3r
+
+on:
+  workflow_dispatch:
+    inputs:
+      min_kernver:
+        description: "Minimum kernel version (default 65550)"
+        required: false
+        default: "65550"
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        board: [nissa, octopus]
+
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download repo
+        uses: actions/checkout@v4
+
+      - name: Build and resign
+        run: |
+          set -e
+          set -x
+          sudo apt-get update && sudo apt-get install -y gdisk vboot-utils vboot-kernel-utils e2fsprogs util-linux coreutils zip kpartx
+          mkdir -p ./lib/bin/x86_64
+          ln -sf "$(command -v cgpt)" ./lib/bin/x86_64/cgpt
+          BOARD="${{ matrix.board }}"
+          SUB="dl"
+          PATH_PREFIX="files"
+          echo "Downloading file from https://$SUB.cros.download/$PATH_PREFIX/$BOARD/$BOARD.zip..."
+          wget -q "https://$SUB.cros.download/$PATH_PREFIX/$BOARD/$BOARD.zip" -O "./$BOARD.zip"
+          unzip -o "$BOARD.zip"
+          rm -f "./$BOARD.zip"
+          [ ! -f "$BOARD.bin" ] && mv ./*.bin "$BOARD.bin"
+          sudo bash builder.sh "$BOARD.bin"
+          sudo bash resign.sh "$BOARD.bin" "${{ inputs.min_kernver }}"
+          ls
+
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.board }}_shxmm3r
+          path: ${{ matrix.board }}.bin
+          retention-days: 7
