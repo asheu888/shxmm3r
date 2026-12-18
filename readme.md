@@ -27,17 +27,17 @@ The orignal version as Pilot Bell Accurately put it "lobotomized sh1mmer" but th
 * bash
 Overall this is better then v0.90
 ## Plans for v1
- - [ ] Shimboot Alpine Boots with drivers
- - [ ] Internet works (no barla unless you can figure it out make a pr and ill add it)
+ - [ ] subshell chroot
+ - [x] Internet works (no barla unless you can figure it out make a pr and ill add it)
  - [ ] Emhudroll Payload (does this payload make sense now it was gonna load on alpine the whole time)
- - [ ] Mrchromebox payload (sh1mmers mrchromebox is old there'll be offline chromebox payload for barla but the plan is to load it with alpine and download it)
- - [ ] Ability to Download Recovery Images
- - [ ] Ability to flash recovery images
+ - [x] Mrchromebox payload (sh1mmers mrchromebox is old there'll be offline chromebox payload for barla but the plan is to load it with alpine and download it)
+ - [x] Ability to Download Recovery Images
+ - [x] Ability to flash recovery images
  - [ ] Ability to auto detect exploits for board and version to unenroll
  - [ ] Protowrite
  - [ ] Emhudroll guided setup (an oobe kinda where it guides you)
- - [ ] reset kv to 1 payload (eh ts was supposed to be this update but honestly im ready to be done, also i alr commited everything theres no going back)
- - [ ] themes for shim (use frecon --clear option to set bg and use variables to set colors if this takes too long it will be pushed in another update named v1.0.1)
+ - [x] reset kv to 1 payload (eh ts was supposed to be this update but honestly im ready to be done, also i alr commited everything theres no going back)
+ - [x] themes for shim (use frecon --clear option to set bg and use variables to set colors if this takes too long it will be pushed in another update named v1.0.1)
 ## NO MORE LOBOTIMIZED
 yep it actually has more payloads and is actually kinda useful!
 Suggest things in Issues and well... see you next update
